@@ -143,7 +143,27 @@ img {
     /* Glassmorphism light */
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    transition: var(--transition);
+    transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 0.8rem 0;
+    /* Optional: slightly shrink on scroll */
+}
+
+/* Dark Mode Navbar overrides */
+body.dark-mode .navbar {
+    background: rgba(15, 23, 42, 0.85);
+    /* Dark glass default */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .navbar.scrolled {
+    background: rgba(15, 23, 42, 0.95);
+    /* Dark glass scrolled */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .nav-container {

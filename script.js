@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // --- Dark Mode Toggle ---
     const themeToggleBtn = document.getElementById('theme-toggle');
     const body = document.body;
     const icon = themeToggleBtn.querySelector('i');
-    
+
     // Check local storage for preference
     if (localStorage.getItem('theme') === 'dark') {
         body.classList.add('dark-mode');
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     themeToggleBtn.addEventListener('click', () => {
         body.classList.toggle('dark-mode');
-        
+
         if (body.classList.contains('dark-mode')) {
             localStorage.setItem('theme', 'dark');
             icon.classList.remove('fa-moon');
@@ -28,25 +28,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Navbar Scroll Effect ---
     const navbar = document.querySelector('.navbar');
-    
-    window.addEventListener('scroll', () => {
+
+    const handleScroll = () => {
         if (window.scrollY > 50) {
-            navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
-            if (body.classList.contains('dark-mode')) {
-                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
-            } else {
-                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-            }
+            navbar.classList.add('scrolled');
         } else {
-            navbar.style.boxShadow = 'none';
-            // Return to translucent on top
-            if (body.classList.contains('dark-mode')) {
-                navbar.style.background = 'rgba(15, 23, 42, 0.85)';
-            } else {
-                navbar.style.background = 'rgba(255, 255, 255, 0.85)';
-            }
+            navbar.classList.remove('scrolled');
         }
-    });
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    // Init state in case page loads scrolled
+    handleScroll();
 
     // --- FAQ Accordion ---
     const accordionHeaders = document.querySelectorAll('.accordion-header');
@@ -54,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     accordionHeaders.forEach(header => {
         header.addEventListener('click', () => {
             const content = header.nextElementSibling;
-            
+
             // Toggle active class on header
             header.classList.toggle('active');
 
@@ -78,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Mobile Menu Toggle ---
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
-    
+
     mobileBtn.addEventListener('click', () => {
         // Simple toggle for mobile view - assumes CSS handles the 'active' state or we add inline styles
         // For a quick implementation, we can toggle display property or a class
