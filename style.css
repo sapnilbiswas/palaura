@@ -4,17 +4,18 @@
     --primary-hover: #00ACC1;
     --primary-glow: rgba(0, 188, 212, 0.4);
     --secondary: #00E5FF;
-    
+
     --dark-bg: #0f172a;
     --dark-card: #1e293b;
     --dark-text: #f1f5f9;
-    
+
     --light-bg: #ffffff;
-    --light-card: #f8fafc; /* Very light gray for contrast */
+    --light-card: #f8fafc;
+    /* Very light gray for contrast */
     --light-text: #334155;
-    
+
     --gradient-main: linear-gradient(135deg, #00BCD4 0%, #00E5FF 100%);
-    
+
     --transition: all 0.3s ease;
     --border-radius: 12px;
     --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
@@ -42,9 +43,14 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-h1, h2, h3, h4, .logo {
+h1,
+h2,
+h3,
+h4,
+.logo {
     font-family: 'Outfit', sans-serif;
-    color: #0f172a; /* Always dark in light mode */
+    color: #0f172a;
+    /* Always dark in light mode */
 }
 
 a {
@@ -111,6 +117,7 @@ img {
     background: white;
     color: var(--primary);
 }
+
 .btn-white:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
@@ -120,8 +127,9 @@ img {
     color: white;
     border: 2px solid white;
 }
+
 .btn-transparent:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* Navigation */
@@ -131,9 +139,10 @@ img {
     width: 100%;
     z-index: 1000;
     padding: 1rem 0;
-    background: rgba(255, 255, 255, 0.85); /* Glassmorphism light */
+    background: rgba(255, 255, 255, 0.85);
+    /* Glassmorphism light */
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     transition: var(--transition);
 }
 
@@ -187,7 +196,7 @@ img {
 }
 
 .icon-btn:hover {
-    background: rgba(0,0,0,0.05);
+    background: rgba(0, 0, 0, 0.05);
     color: var(--primary);
 }
 
@@ -244,11 +253,11 @@ img {
 }
 
 .trusted-by {
-    border-top: 1px solid rgba(0,0,0,0.1);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
     padding-top: 1.5rem;
 }
 
-.trusted-by > span {
+.trusted-by>span {
     display: block;
     font-size: 0.85rem;
     color: #94a3b8;
@@ -279,26 +288,42 @@ img {
 
 .scanner-visual {
     position: relative;
-    width: 300px;
-    height: 300px;
+    width: 320px;
+    height: 320px;
+    /* Slightly larger to fit image */
 }
 
-.hand-outline {
-    font-size: 10rem;
-    color: var(--light-card);
+.palm-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
-    text-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    /* Blend mode to make black background seamless in light mode or just use distinct style */
+    /* Light Mode: Invert to make background white (transparent in multiply), maintain blue hue */
+    filter: invert(1) hue-rotate(180deg) contrast(1.2);
+    mix-blend-mode: multiply;
+    opacity: 0.8;
 }
 
+/* Dark Mode fixes for Image */
+body.dark-mode .palm-img {
+    /* Dark Mode: Black background becomes transparent in screen */
+    mix-blend-mode: screen;
+    filter: contrast(1.2) brightness(1.2);
+    opacity: 1;
+}
+
+/* Light Mode Scanner Colors (Default) */
 .scan-line {
     position: absolute;
     width: 100%;
     height: 4px;
-    background: var(--gradient-main);
+    background: var(--primary);
+    /* Cyan */
     box-shadow: 0 0 15px var(--primary);
     top: 10%;
     left: 0;
@@ -313,6 +338,7 @@ img {
     height: 100%;
     border-radius: 50%;
     border: 2px dashed rgba(0, 188, 212, 0.2);
+    /* Cyan-ish light */
     animation: rotateCircle 10s linear infinite;
     z-index: 0;
 }
@@ -329,16 +355,51 @@ img {
     box-shadow: 0 0 15px var(--primary);
 }
 
+/* Dark Mode Scanner Colors - BLUE THEME REQUESTED */
+body.dark-mode .scan-line {
+    background: #00E5FF;
+    /* Electric Blue/Cyan */
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
+}
+
+body.dark-mode .auth-circle {
+    border-color: rgba(0, 229, 255, 0.2);
+}
+
+body.dark-mode .auth-circle::after {
+    background: #00E5FF;
+    box-shadow: 0 0 20px #00E5FF;
+}
+
 @keyframes scanAnimation {
-    0%, 100% { top: 10%; opacity: 0; }
-    10% { opacity: 1; }
-    50% { top: 90%; }
-    90% { opacity: 1; }
+
+    0%,
+    100% {
+        top: 10%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        top: 90%;
+    }
+
+    90% {
+        opacity: 1;
+    }
 }
 
 @keyframes rotateCircle {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* Features Section */
@@ -444,12 +505,28 @@ img {
     z-index: 2;
 }
 
-.c1 { top: 20%; left: 10%; animation: float 6s ease-in-out infinite; }
-.c2 { bottom: 20%; right: 10%; animation: float 6s ease-in-out infinite 1s; }
+.c1 {
+    top: 20%;
+    left: 10%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.c2 {
+    bottom: 20%;
+    right: 10%;
+    animation: float 6s ease-in-out infinite 1s;
+}
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 .tech-list {
@@ -463,7 +540,8 @@ img {
 }
 
 .tech-list li i {
-    color: var(--green, #10b981); /* Success green */
+    color: var(--green, #10b981);
+    /* Success green */
     margin-top: 0.3rem;
 }
 
@@ -472,6 +550,7 @@ img {
     color: var(--text-dark, #1e293b);
     margin-bottom: 0.2rem;
 }
+
 .tech-list span {
     color: #64748b;
     font-size: 0.9rem;
@@ -610,18 +689,19 @@ img {
 }
 
 .price-card.popular {
-    background: #0f172a; /* Dark card for popular option */
+    background: #0f172a;
+    /* Dark card for popular option */
     color: white;
 }
 
-.price-card.popular p, 
+.price-card.popular p,
 .price-card.popular h3 {
     color: white;
 }
 
 .price-card.popular .features-list li {
     color: #cbd5e1;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .price-card h3 {
@@ -776,7 +856,7 @@ footer {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -806,7 +886,7 @@ footer {
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 2rem;
     text-align: center;
     font-size: 0.9rem;
@@ -822,8 +902,9 @@ body.dark-mode {
 }
 
 body.dark-mode .navbar {
-    background: rgba(15, 23, 42, 0.85); /* Dark glass */
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(15, 23, 42, 0.85);
+    /* Dark glass */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 body.dark-mode .nav-links a,
@@ -859,7 +940,7 @@ body.dark-mode .feature-card,
 body.dark-mode .equipment-card,
 body.dark-mode .price-card:not(.popular) {
     background-color: var(--dark-card);
-    border-color: rgba(255,255,255,0.05);
+    border-color: rgba(255, 255, 255, 0.05);
 }
 
 body.dark-mode .tech-graphic {
@@ -881,26 +962,29 @@ body.dark-mode .tech-list span {
 }
 
 body.dark-mode .accordion-item {
-    border-color: rgba(255,255,255,0.05);
+    border-color: rgba(255, 255, 255, 0.05);
 }
 
 body.dark-mode .equip-img-placeholder {
-    background: #020617; /* Even darker for slot */
+    background: #020617;
+    /* Even darker for slot */
     color: #334155;
 }
 
 /* Responsive Design */
 @media (max-width: 992px) {
+
     .hero-container,
     .tech-container {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 3rem;
     }
-    
+
     .hero-visual,
     .tech-image-col {
-        order: -1; /* Image first on mobile? Maybe not for hero */
+        order: -1;
+        /* Image first on mobile? Maybe not for hero */
     }
 
     .hero-visual {
@@ -920,7 +1004,8 @@ body.dark-mode .equip-img-placeholder {
 
 @media (max-width: 768px) {
     .nav-links {
-        display: none; /* Hide for now, can implement mobile menu if requested */
+        display: none;
+        /* Hide for now, can implement mobile menu if requested */
     }
 
     .mobile-menu-btn {
@@ -930,11 +1015,11 @@ body.dark-mode .equip-img-placeholder {
     .stats-grid {
         grid-template-columns: 1fr 1fr;
     }
-    
+
     .hero h1 {
         font-size: 2.5rem;
     }
-    
+
     .cta-buttons {
         flex-direction: column;
     }
@@ -943,7 +1028,7 @@ body.dark-mode .equip-img-placeholder {
         grid-template-columns: 1fr;
         text-align: center;
     }
-    
+
     .social-links {
         justify-content: center;
     }
